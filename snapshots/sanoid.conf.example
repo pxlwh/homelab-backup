@@ -1,0 +1,34 @@
+# sanoid ZFS snapshot retention. Assign each dataset to a template; the template sets
+# the hourly/daily/weekly/monthly counts and whether sanoid auto-snapshots + auto-prunes.
+
+[tank/backup]
+    use_template = production
+[tank/data]
+    use_template = production
+
+[template_production]
+    frequently = 0
+    hourly = 24
+    daily = 7
+    weekly = 4
+    monthly = 6
+    autosnap = yes
+    autoprune = yes
+
+[template_ct]
+    frequently = 0
+    hourly = 0
+    daily = 7
+    weekly = 4
+    monthly = 0
+    autosnap = yes
+    autoprune = yes
+
+[template_archive]
+    frequently = 0
+    hourly = 0
+    daily = 0
+    weekly = 0
+    monthly = 2
+    autosnap = yes
+    autoprune = yes

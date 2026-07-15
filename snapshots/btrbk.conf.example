@@ -1,0 +1,20 @@
+# btrbk: local btrfs snapshots for quick rollback, then incremental btrfs-send to an
+# off-box receive target for DR history. Local kept short, remote kept long.
+transaction_log     /var/log/btrbk.log
+lockfile            /run/btrbk.lock
+stream_buffer       256m
+
+ssh_identity        /root/.ssh/btrbk_ed25519
+ssh_user            root
+
+snapshot_preserve_min   2d
+snapshot_preserve       7d
+target_preserve_min     no
+target_preserve         14d 8w 6m
+
+volume /mnt/btr_pool
+  snapshot_dir      btrbk_snapshots
+  target            ssh://backup-host.example.com/mnt/backup-target
+  subvolume         @
+  subvolume         @home
+  subvolume         @srv

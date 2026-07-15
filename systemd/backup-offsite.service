@@ -1,0 +1,6 @@
+[Unit]
+Description=Daily offsite borg push
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-offsite.sh

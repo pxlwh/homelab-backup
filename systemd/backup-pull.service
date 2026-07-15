@@ -1,0 +1,6 @@
+[Unit]
+Description=Pull-based data backup with SQLite dumps + snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-pull.sh
